@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayFoneMap Tools</title>
+  <meta name="description" content="PayFoneMap Tools Library" />
+  <meta name="theme-color" content="#ffffff" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8f9fa;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --accent: #1a73e8;
+      --accent-soft: #e8f0fe;
+      --shadow: 0 1px 2px rgba(60, 64, 67, 0.15), 0 2px 6px rgba(60, 64, 67, 0.1);
+      --font: "Google Sans", "Product Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1000px, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 0;
+      gap: 0.65rem;
+    }
+
+    .logo {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 2.75rem 0 1.75rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 1.4rem;
+      justify-content: center;
+      padding: 0.5rem 0 3.5rem;
+    }
+
+    .case {
+      --case-w: 150px;
+      --case-h: 225px;
+      width: var(--case-w);
+      height: var(--case-h);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .case:hover {
+      transform: translateY(-6px);
+    }
+
+    .case-face {
+      width: 100%;
+      height: 100%;
+      border-radius: 3px 5px 5px 3px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .case-face::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 9px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.06), transparent);
+      border-right: 1px solid rgba(0, 0, 0, 0.04);
+      pointer-events: none;
+    }
+
+    .case:hover .case-face {
+      border-color: #bdc1c6;
+      box-shadow: 0 4px 12px rgba(60, 64, 67, 0.18), 0 2px 4px rgba(60, 64, 67, 0.12);
+    }
+
+    .case-art {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.15rem 0.85rem 0.85rem;
+      text-align: center;
+      gap: 0.5rem;
+      background: var(--bg-soft);
+    }
+
+    .case-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 0.2rem;
+      overflow: hidden;
+    }
+
+    .case-icon img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .case-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--text);
+      padding: 0 0.1rem;
+    }
+
+    .case-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .case-footer {
+      padding: 0.55rem 0.6rem 0.65rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .case-footer span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .case:hover .case-footer span {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .shelf {
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="https://payfonemap.com/" aria-label="PayFoneMap">
+        <img
+          src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png"
+          alt=""
+          width="28"
+          height="28"
+        />
+      </a>
+      <a class="brand-name" href="https://payfonemap.com/">PayFoneMap Tools</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>PayFoneMap Tools</h1>
+      <p>Official tools for the PayFoneMap project.</p>
+    </section>
+
+    <section class="shelf" aria-label="Tools">
+      <a class="case" href="https://olivia.payfonemap.com/" target="_blank" rel="noopener noreferrer" title="BoothID Decode">
+        <div class="case-face">
+          <div class="case-art">
+            <div class="case-icon" aria-hidden="true">🔎</div>
+            <div class="case-title">BoothID Decode</div>
+            <div class="case-sub">ID → place</div>
+          </div>
+          <div class="case-footer">
+            <span>Open tool</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="case" href="https://fonectrix.info/" target="_blank" rel="noopener noreferrer" title="Fonectrix">
+        <div class="case-face">
+          <div class="case-art">
+            <div class="case-icon">
+              <img
+                src="https://raw.githubusercontent.com/payphonemapper/fonectrix/refs/heads/main/favicon.ico"
+                alt=""
+                width="32"
+                height="32"
+              />
+            </div>
+            <div class="case-title">Fonectrix</div>
+            <div class="case-sub">Public cord registry</div>
+          </div>
+          <div class="case-footer">
+            <span>Open tool</span>
+          </div>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      PayFoneMap Tools ·
+      <a href="https://payfonemap.com/">payfonemap.com</a>
+    </div>
+  </footer>
+</body>
+</html>
